@@ -112,7 +112,7 @@ export default async function ProjectPage({
             </dl>
           )}
           {s.link && (
-            <a className="entryLink" href={s.link.href} target="_blank" rel="noopener noreferrer">
+            <a className="projectSource" href={s.link.href} target="_blank" rel="noopener noreferrer">
               {s.link.label}
             </a>
           )}

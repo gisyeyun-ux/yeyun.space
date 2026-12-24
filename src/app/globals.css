@@ -545,6 +545,26 @@ img {
   margin-top: 12px;
 }
 
+.projectSource {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.projectSource:hover,
+.projectSource:focus-visible {
+  background: var(--ink);
+}
+
 .dpItems dd {
   text-wrap: balance;
 }
