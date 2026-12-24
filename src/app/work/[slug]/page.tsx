@@ -1,0 +1,107 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { projectBySlug, projects } from "@/content/projects";
+import { site } from "@/content/site";
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const p = projectBySlug(slug);
+  if (!p) return { title: "项目未找到" };
+  return {
+    title: `${p.title} · ${site.name}`,
+    description: p.summary,
+  };
+}
+
+export default async function ProjectPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = projectBySlug(slug);
+  if (!project) notFound();
+
+  return (
+    <article className="dp">
+      <Link href="/#work" className="back">
+        ← 返回项目
+      </Link>
+
+      <div className="dpHead">
+        <h1 className="dpTitle">{project.title}</h1>
+        <div className="dpSub">{project.subtitle}</div>
+        {project.fullName && (
+          <div className="dpFull">{project.fullName}</div>
+        )}
+
+        <div className="dpFacts">
+          {project.facts.map((f, i) => (
+            <div
+              key={i}
+              className={f.emphasis ? "dpFact dpFactB" : "dpFact"}
+            >
+              {f.label}
+              {f.value && <span> · {f.value}</span>}
+            </div>
+          ))}
+        </div>
+
+        <div className="dpTags">
+          {project.tags.map((t) => (
+            <span key={t} className="pill">
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {project.images?.length ? (
+        <div className="shots">
+          {project.images.map((s) => (
+            <figure
+              key={s.src}
+              className={s.wide ? "shot shotWide" : "shot"}
+            >
+              <figcaption className="shotCap">{s.caption}</figcaption>
+              <img
+                src={s.src}
+                alt={s.alt}
+                width={s.width}
+                height={s.height}
+                loading="lazy"
+              />
+            </figure>
+          ))}
+        </div>
+      ) : null}
+
+      {project.sections.map((s) => (
+        <section key={s.heading} className="dpSec">
+          <h2 className="dpH2">{s.heading}</h2>
+          <p className="dpBody">{s.body}</p>
+          {s.link && (
+            <a className="entryLink" href={s.link.href} target="_blank" rel="noopener noreferrer">
+              {s.link.label}
+            </a>
+          )}
+        </section>
+      ))}
+
+      <div className="dpSec">
+        <Link href="/#work" className="back">
+          ← 返回项目
+        </Link>
+      </div>
+    </article>
+  );
+}

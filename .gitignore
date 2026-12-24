@@ -1,0 +1,23 @@
+# 环境与凭据（本仓库绝不提交任何密钥）
+.env
+.env*
+*.local
+
+# 构建产物
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# 依赖
+node_modules/
+
+# 日志与本地工具
+npm-debug.log*
+.DS_Store
+.vercel
+.wrangler/
+
+# 编辑器
+.vscode/
+.idea/
