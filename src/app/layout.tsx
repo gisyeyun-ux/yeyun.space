@@ -2,6 +2,7 @@ import { assetPath } from "@/content/assetPath";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
+import CopyLink from "./CopyLink";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -70,6 +71,7 @@ export default function RootLayout({
                 </Link>
               ))}
             </nav>
+            <CopyLink />
           </div>
         </header>
 

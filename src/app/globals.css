@@ -96,10 +96,44 @@ img {
 .navIn {
   max-width: var(--wrap);
   margin: 0 auto;
-  padding: 13px var(--pad);
+  padding: 9px var(--pad);
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--sp-3);
+}
+
+.copyLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  color: var(--accent);
+  background: var(--card);
+  font: 500 14px var(--sans);
+  cursor: pointer;
+}
+
+.copyLink span { width: 4em; }
+
+.copyLink:hover, .copyLink:focus-visible {
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .navIn { gap: 10px; }
+  .copyLink { width: 38px; height: 38px; padding: 0; }
+  .copyLink span { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+}
+
+@media (max-width: 450px) {
+  .navIn .brand { display: none; }
+  .navIn .navLinks { flex: 1; justify-content: space-between; gap: 4px; }
 }
 
 .brand {
