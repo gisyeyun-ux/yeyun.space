@@ -100,7 +100,17 @@ export default async function ProjectPage({
       {project.sections.map((s) => (
         <section key={s.heading} className="dpSec">
           <h2 className="dpH2">{s.heading}</h2>
-          <p className="dpBody">{s.body}</p>
+          {s.body && <p className="dpBody">{s.body}</p>}
+          {s.items && (
+            <dl className="dpItems">
+              {s.items.map(({ label, text }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd className="dpBody">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           {s.link && (
             <a className="entryLink" href={s.link.href} target="_blank" rel="noopener noreferrer">
               {s.link.label}

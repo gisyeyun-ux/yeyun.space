@@ -528,6 +528,37 @@ img {
   max-width: 52rem;
 }
 
+.shots ~ .dpSec {
+  max-width: none;
+  margin-top: 28px;
+  overflow-wrap: anywhere;
+}
+
+.dpItems > div {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  column-gap: 1em;
+  line-height: 1.95;
+}
+
+.dpItems > div + div {
+  margin-top: 12px;
+}
+
+.dpItems dd {
+  text-wrap: balance;
+}
+
+.dpItems dt {
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .dpItems > div {
+    grid-template-columns: 1fr;
+  }
+}
+
 .dpH2 {
   font-size: 1.12em;
   font-weight: 700;

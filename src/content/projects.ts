@@ -9,7 +9,8 @@
 export type Fact = { label: string; value: string; emphasis?: boolean };
 export type DetailSection = {
   heading: string;
-  body: string;
+  body?: string;
+  items?: { label: string; text: string }[];
   link?: { label: string; href: string };
 };
 export type Shot = {
@@ -127,7 +128,13 @@ export const projects: Project[] = [
       },
       {
         heading: "我负责的部分",
-        body: "独立完成云端部署：前端托管 Cloudflare Pages，FastAPI 与 PostgreSQL/PostGIS 部署于 Railway，配置同源 API 路由与供应商密钥管理，并设计「模型失败 → 地图规则 → 文本模板 → 缓存」的三级降级策略。共同设计适老路线评分引擎，将 4 类健康画像映射为病种权重表，融合候选路线、沿途 POI 设施与台阶障碍，实现同一路线的差异化排序与可解释扣分。共同实现基于 SRTM 30m 高程的坡度分析，预计算 421×201 城市高程网格使运行时零 API 调用，并引用《无障碍设计规范》GB 50763—2012 设定陡坡阈值。参与视觉大模型街景识别链路，定义风险等级、置信度与定位证据的结构化输出，以确定性规则兜底模型幻觉。建立 130+ 自动化测试体系覆盖核心流程。",
+        items: [
+          { label: "路线评分", text: "共同设计适老路线评分引擎，按 4 类健康画像调整沿途设施、台阶等因素的权重，分别排序并解释扣分原因。" },
+          { label: "坡度分析", text: "与团队用 SRTM 30 米高程数据预先计算 421 × 201 的城市高程网格，运行时无需调用高程 API。参照《无障碍设计规范》GB 50763—2012 设定陡坡阈值。" },
+          { label: "街景识别", text: "参与设计视觉大模型的街景识别流程，要求模型同时给出风险等级、置信度和定位证据，并用规则校验识别结果，减少误判。" },
+          { label: "云端部署", text: "独立部署前端（Cloudflare Pages）和后端（Railway 上的 FastAPI、PostgreSQL/PostGIS），配置同源 API 路由并管理密钥。" },
+          { label: "容错与测试", text: "设计三级降级策略，模型调用失败时依次回退到地图规则、文本模板和缓存。建立覆盖核心流程的 130 多项自动化测试。" },
+        ],
       },
       {
         heading: "结果",
