@@ -1,4 +1,5 @@
 import { assetPath } from "@/content/assetPath";
+import { shotPreviews } from "@/content/shotPreviews";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -68,7 +69,7 @@ export default async function ProjectPage({
 
       {project.images?.length ? (
         <div className="shots">
-          {project.images.map((s) => (
+          {project.images.map((s, index) => (
             <figure
               key={s.src}
               className={s.wide ? "shot shotWide" : "shot"}
@@ -76,10 +77,20 @@ export default async function ProjectPage({
               <figcaption className="shotCap">{s.caption}</figcaption>
               <img
                 src={assetPath(s.src)}
+                srcSet={shotPreviews[s.src] ? [640, 1080, s.width]
+                  .map(w => `${assetPath(s.src.replace(/\.png$/, `-${w}.webp`))} ${w}w`)
+                  .join(", ") : undefined}
+                sizes={s.wide ? "min(92vw, 1072px)" : "(max-width: 860px) 92vw, min(45vw, 525px)"}
+                style={shotPreviews[s.src] ? {
+                  backgroundImage: `url(${shotPreviews[s.src]})`,
+                  backgroundSize: "100% 100%",
+                } : undefined}
                 alt={s.alt}
                 width={s.width}
                 height={s.height}
-                loading="lazy"
+                loading={index < 2 ? "eager" : "lazy"}
+                fetchPriority={index < 2 ? "high" : "auto"}
+                decoding="async"
               />
             </figure>
           ))}
