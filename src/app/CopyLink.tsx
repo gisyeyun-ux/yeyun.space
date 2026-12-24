@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
-export default function CopyLink() {
+export default function CopyLink({ url }: { url: string }) {
   const path = usePathname();
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -14,7 +14,6 @@ export default function CopyLink() {
   }, [path]);
 
   async function copy() {
-    const url = window.location.href;
     window.clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(url);
@@ -22,13 +21,13 @@ export default function CopyLink() {
       timer.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
-      window.prompt("浏览器未允许自动复制，请手动复制当前网页链接", url);
+      window.prompt("浏览器未允许自动复制，请手动复制个人网站首页链接", url);
     }
   }
 
   return (
     <button type="button" className="copyLink" onClick={copy}
-      aria-label={copied ? "已复制" : "复制当前网页链接"} title="复制当前网页链接">
+      aria-label={copied ? "已复制" : "复制首页链接"} title="复制首页链接">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {copied ? <path d="m5 12 4 4L19 6" /> : (

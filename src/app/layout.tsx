@@ -71,7 +71,7 @@ export default function RootLayout({
                 </Link>
               ))}
             </nav>
-            <CopyLink />
+            <CopyLink url={site.shareUrl} />
           </div>
         </header>
 

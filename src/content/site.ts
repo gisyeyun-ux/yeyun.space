@@ -49,6 +49,7 @@ export const site = {
   },
 
   url: "https://yeyun.pages.dev",
+  shareUrl: "https://gisyeyun-ux.github.io/yeyun.space/",
   title: "yeyun.space",
   description:
     "叶韵的个人作品集：对世界保持好奇。产品项目、企业 AI 提效实践与竞赛记录。",
