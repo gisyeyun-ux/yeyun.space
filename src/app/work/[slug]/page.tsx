@@ -1,3 +1,4 @@
+import { assetPath } from "@/content/assetPath";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -74,7 +75,7 @@ export default async function ProjectPage({
             >
               <figcaption className="shotCap">{s.caption}</figcaption>
               <img
-                src={s.src}
+                src={assetPath(s.src)}
                 alt={s.alt}
                 width={s.width}
                 height={s.height}

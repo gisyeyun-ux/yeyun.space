@@ -1,3 +1,4 @@
+import { assetPath } from "@/content/assetPath";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { site } from "@/content/site";
@@ -97,7 +98,7 @@ export default function Home() {
         </div>
         <img
           className="portrait"
-          src="/portrait.jpg"
+          src={assetPath("/portrait.jpg")}
           width={1200}
           height={800}
           alt="叶韵在雾天山野间的照片"
@@ -145,7 +146,7 @@ export default function Home() {
                   <span className="markPlate">
                     <img
                       className="entryMark"
-                      src={e.mark}
+                      src={assetPath(e.mark)}
                       alt={`${e.org} 标志`}
                       width={84}
                       height={19}
@@ -178,7 +179,7 @@ export default function Home() {
                   <span className="markPlate">
                     <img
                       className="entryMark"
-                      src={e.mark}
+                      src={assetPath(e.mark)}
                       alt={`${e.org} 标志`}
                       width={84}
                       height={19}

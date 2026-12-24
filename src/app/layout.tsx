@@ -1,25 +1,26 @@
+import { assetPath } from "@/content/assetPath";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || site.url),
   title: site.title,
   description: site.description,
   applicationName: site.name,
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  icons: { icon: assetPath("/icon.svg"), apple: assetPath("/icon.svg") },
   authors: [{ name: site.name }],
   openGraph: {
     type: "website",
     locale: "zh_CN",
-    url: site.url,
+    url: process.env.NEXT_PUBLIC_SITE_URL || site.url,
     siteName: site.title,
     title: site.title,
     description: site.description,
     images: [
       {
-        url: "/og.png",
+        url: assetPath("/og.png"),
         width: 1200,
         height: 630,
         alt: `${site.name} — ${site.description}`,
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
-    images: ["/og.png"],
+    images: [assetPath("/og.png")],
   },
   robots: { index: true, follow: true },
 };
